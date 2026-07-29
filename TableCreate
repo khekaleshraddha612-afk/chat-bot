@@ -1,0 +1,23 @@
+creat table script 
+
+CREATE TABLE `chat_history` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `session_id` varchar(64) NOT NULL,
+  `input_type` enum('text','voice') NOT NULL DEFAULT 'text',
+  `user_message` text NOT NULL,
+  `bot_response` text,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_session_time` (`session_id`,`created_at`),
+  KEY `idx_created_at` (`created_at`),
+  CONSTRAINT `fk_session` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`session_id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=204 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+-----------------------------------------------------------------------------------------------------------------------------+
+| sessions | CREATE TABLE `sessions` (
+  `session_id` varchar(64) NOT NULL,
+  `user_id` varchar(64) DEFAULT NULL,
+  `started_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `ended_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`session_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
